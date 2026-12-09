@@ -6,7 +6,7 @@ export interface CreateProductTypeOrm {
   description: string;
   price: number;
   stock: number;
-  image?: string | null;
+  image: string[] | null;
   category: Category;
 }
 
@@ -22,7 +22,7 @@ export interface UpdateProductData {
   description?: string;
   price?: number;
   stock?: number;
-  image?: string | null;
+  image?: string[] | null;
   categoryId?: string;
   active?: boolean;
 }

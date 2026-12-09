@@ -4,6 +4,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
+import swaggerUi from 'swagger-ui-express';
+import swaggerSpec from './infrastructure/config/swagger';
 import { errorMiddleware } from './presentation/middlewares/error.middleware';
 import appRoutes from './presentation/routes/AppRoutes';
 
@@ -12,6 +14,8 @@ dotenv.config();
 
 // Crear la aplicación de Express
 const app = express();
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // *Middlewares Globales
 // Permite recibir peticiones desde otros dominios

@@ -6,7 +6,7 @@ export interface ProductProps {
   description: string;
   price: number;
   stock: number;
-  image: string | null;
+  image: string[] | null;
   active: boolean;
   category: string;
   createdAt: Date;
@@ -36,7 +36,7 @@ export class Product {
     return this.props.stock;
   }
 
-  get image(): string | null {
+  get image(): string[] | null {
     return this.props.image;
   }
 
@@ -105,7 +105,7 @@ export class Product {
   updateDetails(data: {
     name?: string;
     description?: string;
-    image?: string | null;
+    image?: string[] | null;
     categoryId?: string;
   }): void {
     if (data.name !== undefined) {

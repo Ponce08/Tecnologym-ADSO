@@ -7,6 +7,8 @@ import { CategoryEntity } from '../database/typeorm/entities/CategoryEntity';
 import { ProductEntity } from '../database/typeorm/entities/ProductEntity';
 import { OrderEntity } from '../database/typeorm/entities/OrderEntity';
 import { OrderItemEntity } from '../database/typeorm/entities/OrderItemEntity';
+import { CartEntity } from '../database/typeorm/entities/CartEntity';
+import { CartItemEntity } from '../database/typeorm/entities/CartItemEntity';
 /**
  * Configuración de la fuente de datos principal de la aplicación.
  *
@@ -34,6 +36,8 @@ export const AppDataSource = new DataSource({
     ProductEntity,
     OrderEntity,
     OrderItemEntity,
+    CartEntity,
+    CartItemEntity,
   ],
 
   migrations: ['src/infrastructure/database/migrations/*.ts'],

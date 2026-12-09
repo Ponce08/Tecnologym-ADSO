@@ -41,10 +41,10 @@ export class ProductEntity {
 
   @Column({
     type: 'varchar',
-    length: 500,
+    array: true,
     nullable: true,
   })
-  image!: string | null;
+  image!: string[] | null;
 
   @Column({
     type: 'boolean',

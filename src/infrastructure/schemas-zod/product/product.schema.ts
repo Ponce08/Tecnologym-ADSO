@@ -21,7 +21,7 @@ export const productSchema = z
       .int('El stock debe ser un entero')
       .min(0, 'El stock no puede ser negativo'),
 
-    image: z.url('Debe proporcionar una URL válida').nullable(),
+    image: z.array(z.url('Debe proporcionar una URL válida')).nullable(),
 
     active: z.boolean().default(true),
 
