@@ -11,7 +11,7 @@ export class ClearCart {
       throw new AppError('Carrito no encontrado', 404, 'CART_NOT_FOUND');
     }
 
-    cart.clearItems();
+    cart.clear();
 
     await this.cartRepository.save(cart);
   }

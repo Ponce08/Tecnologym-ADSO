@@ -1,3 +1,4 @@
+import { CartItem } from '../../../domain/entities/CartItem';
 import { ICartRepository } from '../../../domain/repositories/CartRepository.interface';
 
 interface AddItemToCartDTO {
@@ -18,8 +19,10 @@ export class AddItemToCart {
       cart = await this.cartRepository.create(userId);
     }
 
-    cart.addItem(productId);
+    const cartItem = new CartItem(crypto.randomUUID(), productId, quantity);
 
-    return await this.cartRepository.save(cart);
+    cart.addItem(cartItem);
+
+    return this.cartRepository.save(cart);
   }
 }

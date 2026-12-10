@@ -397,6 +397,89 @@ const options: swaggerJsdoc.Options = {
             },
           },
         },
+
+        Cart: {
+          type: 'object',
+          properties: {
+            id: {
+              type: 'string',
+              format: 'uuid',
+            },
+            userId: {
+              type: 'string',
+              format: 'uuid',
+            },
+            items: {
+              type: 'array',
+              items: {
+                $ref: '#/components/schemas/CartItem',
+              },
+            },
+          },
+        },
+
+        CartSuccessResponse: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: true,
+            },
+            message: {
+              type: 'string',
+              example: 'Producto agregado al carrito correctamente.',
+            },
+            data: {
+              $ref: '#/components/schemas/Cart',
+            },
+          },
+        },
+
+        CartItem: {
+          type: 'object',
+          properties: {
+            id: {
+              type: 'string',
+              format: 'uuid',
+            },
+            productId: {
+              type: 'string',
+              format: 'uuid',
+            },
+            quantity: {
+              type: 'integer',
+              example: 2,
+            },
+          },
+        },
+
+        AddItemToCart: {
+          type: 'object',
+          required: ['productId', 'quantity'],
+          properties: {
+            productId: {
+              type: 'string',
+              format: 'uuid',
+            },
+            quantity: {
+              type: 'integer',
+              minimum: 1,
+              example: 2,
+            },
+          },
+        },
+
+        UpdateCartItem: {
+          type: 'object',
+          required: ['quantity'],
+          properties: {
+            quantity: {
+              type: 'integer',
+              minimum: 1,
+              example: 5,
+            },
+          },
+        },
       },
     },
   },
