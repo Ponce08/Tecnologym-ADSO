@@ -5,8 +5,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "ts-node --files src/server.ts",
+    "build": "rimraf dist && tsc",
+    "start": "node dist/server.js",
     "migration:generate": "typeorm-ts-node-commonjs migration:generate -d src/infrastructure/config/AppDataSource.ts",
     "migration:run": "typeorm-ts-node-commonjs migration:run -d src/infrastructure/config/AppDataSource.ts",
+    "migration:run:prod": "typeorm migration:run -d dist/infrastructure/config/AppDataSource.js",
     "migration:revert": "typeorm-ts-node-commonjs migration:revert -d src/infrastructure/config/AppDataSource.ts"
   },
   "keywords": [],

@@ -9,6 +9,7 @@ import { OrderEntity } from '../database/typeorm/entities/OrderEntity';
 import { OrderItemEntity } from '../database/typeorm/entities/OrderItemEntity';
 import { CartEntity } from '../database/typeorm/entities/CartEntity';
 import { CartItemEntity } from '../database/typeorm/entities/CartItemEntity';
+import { join } from 'path';
 /**
  * Configuración de la fuente de datos principal de la aplicación.
  *
@@ -40,7 +41,7 @@ export const AppDataSource = new DataSource({
     CartItemEntity,
   ],
 
-  migrations: ['src/infrastructure/database/migrations/*.ts'],
+  migrations: [join(__dirname, '../database/migrations/*{.ts,.js}')],
 });
 
 export async function connectDatabase(): Promise<void> {

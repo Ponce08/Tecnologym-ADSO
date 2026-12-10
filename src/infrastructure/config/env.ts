@@ -11,6 +11,10 @@ dotenv.config();
  * la aplicación no iniciará.
  */
 const envSchema = z.object({
+  NODE_ENV: z
+    .enum(['development', 'production', 'test'])
+    .default('development'),
+
   PORT: z.coerce.number().default(3000),
 
   DB_HOST: z.string().min(1, 'DB_HOST es obligatorio'),
