@@ -1,4 +1,7 @@
+import path from 'path';
 import swaggerJsdoc from 'swagger-jsdoc';
+
+const isProduction = process.env.NODE_ENV === 'production';
 
 const options: swaggerJsdoc.Options = {
   definition: {
@@ -17,7 +20,7 @@ const options: swaggerJsdoc.Options = {
       },
       {
         url: 'https://tecnologym-adso.onrender.com/api',
-        description: 'Servidor Desplegado en Render',
+        description: 'Servidor de producción',
       },
     ],
 
@@ -736,7 +739,9 @@ const options: swaggerJsdoc.Options = {
     },
   },
 
-  apis: ['./src/**/*.ts'],
+  apis: isProduction
+    ? [path.join(process.cwd(), 'dist/infrastructure/docs/*.swagger.js')]
+    : [path.join(process.cwd(), 'src/infrastructure/docs/*.swagger.ts')],
 };
 
 const swaggerSpec = swaggerJsdoc(options);
