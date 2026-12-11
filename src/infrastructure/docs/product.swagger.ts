@@ -92,7 +92,7 @@
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/ProductResponse'
+ *               $ref: '#/components/schemas/ProductsResponse'
  *       404:
  *         description: Producto no encontrado.
  *       500:

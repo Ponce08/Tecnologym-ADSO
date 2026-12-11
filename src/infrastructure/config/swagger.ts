@@ -5,6 +5,15 @@ import { env } from '../config/env';
 
 const isProduction = env.NODE_ENV === 'production';
 
+const docsPath = path
+  .resolve(
+    process.cwd(),
+    isProduction
+      ? 'dist/infrastructure/docs/*.swagger.js'
+      : 'src/infrastructure/docs/*.swagger.ts',
+  )
+  .replace(/\\/g, '/');
+
 const options: swaggerJsdoc.Options = {
   definition: {
     openapi: '3.0.3',
@@ -741,9 +750,7 @@ const options: swaggerJsdoc.Options = {
     },
   },
 
-  apis: isProduction
-    ? [path.join(process.cwd(), 'dist/infrastructure/docs/*.swagger.js')]
-    : [path.join(process.cwd(), 'src/infrastructure/docs/*.swagger.ts')],
+  apis: [docsPath],
 };
 
 const swaggerSpec = swaggerJsdoc(options);
