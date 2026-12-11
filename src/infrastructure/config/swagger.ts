@@ -37,20 +37,16 @@ const options: swaggerJsdoc.Options = {
             },
             firstName: {
               type: 'string',
-              example: 'Yonathan',
+              example: 'Carlos',
             },
             lastName: {
               type: 'string',
-              example: 'Ponce',
+              example: 'Ramírez',
             },
             email: {
               type: 'string',
               format: 'email',
-              example: 'usuario@email.com',
-            },
-            active: {
-              type: 'boolean',
-              example: true,
+              example: 'carlos@email.com',
             },
             role: {
               type: 'object',
@@ -63,6 +59,97 @@ const options: swaggerJsdoc.Options = {
                   type: 'string',
                   example: 'Cliente',
                 },
+                description: {
+                  type: 'string',
+                  example: 'Usuario que realiza compras',
+                },
+              },
+            },
+          },
+        },
+
+        CreateUser: {
+          type: 'object',
+          required: ['firstName', 'lastName', 'email', 'password'],
+          properties: {
+            firstName: {
+              type: 'string',
+              example: 'Carlos',
+            },
+            lastName: {
+              type: 'string',
+              example: 'Ramírez',
+            },
+            email: {
+              type: 'string',
+              format: 'email',
+              example: 'carlos@email.com',
+            },
+            password: {
+              type: 'string',
+              format: 'password',
+              example: 'Password123',
+            },
+            roleId: {
+              type: 'string',
+              format: 'uuid',
+              description: 'Identificador del rol que se asignará al usuario',
+            },
+          },
+        },
+
+        UpdateUser: {
+          type: 'object',
+          properties: {
+            firstName: {
+              type: 'string',
+              example: 'Carlos',
+            },
+            lastName: {
+              type: 'string',
+              example: 'Ramírez',
+            },
+            email: {
+              type: 'string',
+              format: 'email',
+              example: 'carlos@email.com',
+            },
+            password: {
+              type: 'string',
+              format: 'password',
+              example: 'NewPassword123',
+            },
+          },
+        },
+
+        UserSuccessResponse: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: true,
+            },
+            message: {
+              type: 'string',
+              example: 'Usuario creado correctamente',
+            },
+            data: {
+              $ref: '#/components/schemas/User',
+            },
+          },
+        },
+
+        UsersSuccessResponse: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: true,
+            },
+            data: {
+              type: 'array',
+              items: {
+                $ref: '#/components/schemas/User',
               },
             },
           },
@@ -477,6 +564,167 @@ const options: swaggerJsdoc.Options = {
               type: 'integer',
               minimum: 1,
               example: 5,
+            },
+          },
+        },
+
+        OrderItem: {
+          type: 'object',
+          properties: {
+            id: {
+              type: 'string',
+              format: 'uuid',
+              example: '550e8400-e29b-41d4-a716-446655440000',
+            },
+            productId: {
+              type: 'string',
+              format: 'uuid',
+            },
+            productName: {
+              type: 'string',
+              example: 'Camiseta deportiva inteligente',
+            },
+            quantity: {
+              type: 'integer',
+              example: 2,
+            },
+            unitPrice: {
+              type: 'number',
+              example: 85000,
+            },
+            subtotal: {
+              type: 'number',
+              example: 170000,
+            },
+          },
+        },
+
+        Order: {
+          type: 'object',
+          properties: {
+            id: {
+              type: 'string',
+              format: 'uuid',
+            },
+            userId: {
+              type: 'string',
+              format: 'uuid',
+            },
+            items: {
+              type: 'array',
+              items: {
+                $ref: '#/components/schemas/OrderItem',
+              },
+            },
+            total: {
+              type: 'number',
+              example: 170000,
+            },
+            status: {
+              type: 'string',
+              enum: [
+                'PENDING',
+                'CONFIRMED',
+                'SHIPPED',
+                'DELIVERED',
+                'CANCELLED',
+              ],
+              example: 'PENDING',
+            },
+            createdAt: {
+              type: 'string',
+              format: 'date-time',
+            },
+            updatedAt: {
+              type: 'string',
+              format: 'date-time',
+            },
+          },
+        },
+
+        CreateOrder: {
+          type: 'object',
+          required: ['items'],
+          properties: {
+            items: {
+              type: 'array',
+              minItems: 1,
+              items: {
+                type: 'object',
+                required: ['productId', 'quantity'],
+                properties: {
+                  productId: {
+                    type: 'string',
+                    format: 'uuid',
+                  },
+                  quantity: {
+                    type: 'integer',
+                    minimum: 1,
+                    example: 2,
+                  },
+                },
+              },
+            },
+          },
+        },
+
+        UpdateOrderStatus: {
+          type: 'object',
+          required: ['status'],
+          properties: {
+            status: {
+              type: 'string',
+              enum: ['CONFIRMED', 'SHIPPED', 'DELIVERED', 'CANCELLED'],
+              example: 'CONFIRMED',
+            },
+          },
+        },
+
+        OrderSuccessResponse: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: true,
+            },
+            message: {
+              type: 'string',
+              example: 'Pedido creado correctamente',
+            },
+            data: {
+              $ref: '#/components/schemas/Order',
+            },
+          },
+        },
+
+        OrdersPaginatedResponse: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: true,
+            },
+            data: {
+              type: 'array',
+              items: {
+                $ref: '#/components/schemas/Order',
+              },
+            },
+            total: {
+              type: 'integer',
+              example: 25,
+            },
+            page: {
+              type: 'integer',
+              example: 1,
+            },
+            limit: {
+              type: 'integer',
+              example: 10,
+            },
+            totalPages: {
+              type: 'integer',
+              example: 3,
             },
           },
         },
