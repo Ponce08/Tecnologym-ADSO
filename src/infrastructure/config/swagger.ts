@@ -15,6 +15,10 @@ const options: swaggerJsdoc.Options = {
         url: 'http://localhost:3000/api',
         description: 'Servidor local',
       },
+      {
+        url: 'https://tecnologym-adso.onrender.com/api',
+        description: 'Servidor Desplegado en Render',
+      },
     ],
 
     components: {
