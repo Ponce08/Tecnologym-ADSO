@@ -21,7 +21,7 @@ const options: swaggerJsdoc.Options = {
         description: 'Servidor local',
       },
       {
-        url: 'https://tecnologym-adso.onrender.com/api',
+        url: 'https://tecnologym-adso.onrender.com/api-docs',
         description: 'Servidor de producción',
       },
     ],
