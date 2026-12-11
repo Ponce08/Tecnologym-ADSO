@@ -1,7 +1,9 @@
 import path from 'path';
 import swaggerJsdoc from 'swagger-jsdoc';
 
-const isProduction = process.env.NODE_ENV === 'production';
+import { env } from '../config/env';
+
+const isProduction = env.NODE_ENV === 'production';
 
 const options: swaggerJsdoc.Options = {
   definition: {
