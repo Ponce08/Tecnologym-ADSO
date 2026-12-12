@@ -1,114 +1,231 @@
 # Tecnologym - Backend
 
-## Descripción
+API REST para **Tecnologym**, una tienda virtual de productos deportivos y tecnológicos. Este backend gestiona la lógica de negocio, la autenticación, la administración de productos y categorías, los pedidos y el carrito de compras.
 
-**Tecnologym** es un proyecto de comercio electrónico orientado a la venta de productos para gimnasios. Este repositorio corresponde al desarrollo del backend utilizando **Node.js**, **TypeScript** y **TypeORM**, siguiendo una arquitectura por capas que facilita el mantenimiento, la escalabilidad y la organización del código.
-
----
+El proyecto está desarrollado con Node.js, TypeScript, Express y TypeORM, utilizando PostgreSQL como sistema de gestión de base de datos.
 
 ## Tecnologías utilizadas
 
-- Node.js
-- TypeScript
-- Express.js
-- PostgreSQL (Supabase)
-- TypeORM
-- Zod
-- bcrypt
-- JSON Web Token (JWT)
-- dotenv
-
----
+- **Node.js:** entorno de ejecución de JavaScript.
+- **TypeScript:** tipado estático y desarrollo estructurado.
+- **Express:** framework para la creación de la API REST.
+- **TypeORM:** ORM para la gestión de entidades y operaciones con la base de datos.
+- **PostgreSQL:** sistema de gestión de bases de datos relacional.
+- **Supabase:** servicio utilizado para alojar la base de datos PostgreSQL.
+- **JWT:** autenticación mediante tokens.
+- **Zod:** validación de datos de entrada.
+- **Bcrypt:** protección de contraseñas mediante hashing.
+- **Swagger:** documentación de los endpoints de la API.
+- **Cloudinary:** almacenamiento y gestión de imágenes de productos.
 
 ## Arquitectura del proyecto
 
-El proyecto está organizado siguiendo una arquitectura por capas, separando las responsabilidades en diferentes módulos:
+El backend utiliza una estructura basada en los principios de Clean Architecture, separando las responsabilidades para facilitar el mantenimiento, las pruebas y la escalabilidad del sistema.
 
 ```text
-src
+src/
+├── application/
+│   ├── use-cases/
+│   └── interfaces/
 │
-├── config/          # Configuración de la aplicación y base de datos
-├── controllers/     # Controladores de la API
-├── dtos/            # Objetos de transferencia de datos
-├── entities/        # Entidades de TypeORM
-├── middlewares/     # Middlewares (validación, manejo de errores, etc.)
-├── mappers/         # Conversión entre entidades y DTOs
-├── repositories/    # Acceso a datos
-├── routes/          # Definición de rutas
-├── services/        # Lógica de negocio
-├── utils/           # Funciones auxiliares
-└── server.ts        # Punto de entrada de la aplicación
+├── domain/
+│   ├── entities/
+│   ├── interfaces/
+│   └── errors/
+│
+├── infrastructure/
+│   ├── config/
+│   ├── database/
+│   ├── entities/
+│   ├── repositories/
+│   ├── migrations/
+│   └── docs/
+│
+├── presentation/
+│   ├── controllers/
+│   ├── routes/
+│   ├── middlewares/
+│   └── validators/
+│
+├── composition/
+│
+├── app.ts
+└── server.ts
 ```
 
----
+### Descripción de las capas
 
-## Funcionalidades implementadas
+- **Domain:** contiene las entidades del dominio, reglas de negocio e interfaces de los repositorios.
+- **Application:** contiene los casos de uso que coordinan las operaciones del sistema.
+- **Infrastructure:** implementa la persistencia de datos, repositorios, configuración y servicios externos.
+- **Presentation:** contiene los controladores, rutas, middlewares y validaciones de las solicitudes HTTP.
+- **Composition:** permite conectar las dependencias necesarias para el funcionamiento de los módulos.
 
-### Módulo de Autenticación
+## Módulos desarrollados
 
-Actualmente se encuentra implementado el módulo de autenticación, el cual incluye:
+### 1. Autenticación y usuarios
 
 - Registro de usuarios.
 - Inicio de sesión.
-- Validación de datos mediante Zod.
-- Encriptación de contraseñas utilizando bcrypt.
-- Verificación de usuarios existentes.
-- Generación de tokens JWT.
-- Respuestas estructuradas para la API.
+- Autenticación mediante JWT.
+- Consulta de la información del usuario autenticado.
+- Gestión de usuarios y roles.
+- Protección de rutas según el rol del usuario.
 
----
+### 2. Roles
+
+- Administración de roles.
+- Asignación de roles a los usuarios.
+- Control de permisos para diferenciar usuarios administradores y clientes.
+
+### 3. Categorías
+
+- Creación de categorías.
+- Consulta de categorías.
+- Actualización de categorías.
+- Eliminación de categorías.
+
+### 4. Productos
+
+- Creación de productos.
+- Consulta de productos.
+- Actualización de información.
+- Gestión de precios.
+- Gestión de inventario.
+- Activación y desactivación de productos.
+- Relación de productos con categorías.
+
+### 5. Pedidos
+
+- Creación de pedidos.
+- Consulta de pedidos.
+- Consulta de pedidos por identificador.
+- Consulta de pedidos mediante filtros y paginación.
+- Actualización del estado de los pedidos.
+- Asociación de pedidos con usuarios y productos.
+
+La creación de pedidos utiliza transacciones de base de datos para mantener la consistencia de la información y controlar la disponibilidad del inventario.
+
+### 6. Carrito de compras
+
+- Consulta del carrito del usuario autenticado.
+- Agregar productos al carrito.
+- Actualizar cantidades.
+- Eliminar productos específicos.
+- Vaciar el carrito.
+
+El carrito se encuentra asociado al usuario autenticado.
+
+## Seguridad y validaciones
+
+El backend incorpora diferentes mecanismos para proteger la información y controlar las operaciones:
+
+- Autenticación mediante JSON Web Tokens (JWT).
+- Protección de rutas privadas.
+- Autorización basada en roles.
+- Validación de solicitudes mediante Zod.
+- Contraseñas protegidas mediante hashing.
+- Manejo centralizado de errores.
+- Validación de disponibilidad y existencias de productos.
+- Uso de transacciones para operaciones que requieren consistencia de datos.
 
 ## Base de datos
 
-Se configuró la conexión con **Supabase PostgreSQL** utilizando **TypeORM**.
+La aplicación utiliza PostgreSQL alojado en Supabase.
 
-Actualmente se encuentran implementadas las siguientes entidades:
+TypeORM permite gestionar las entidades y las relaciones entre las tablas. Los cambios en la estructura de la base de datos se administran mediante migraciones.
 
-- Roles
-- Usuarios
+La configuración de TypeORM se encuentra en:
 
-También se configuró el sistema de migraciones para la creación y administración de la base de datos.
+```text
+src/infrastructure/config/AppDataSource.ts
+```
 
----
+La sincronización automática de entidades se mantiene deshabilitada para utilizar migraciones como mecanismo de actualización del esquema.
 
-## Buenas prácticas implementadas
+## Documentación de la API
 
-- Arquitectura por capas.
-- Separación de responsabilidades.
-- Uso de DTOs para validación de datos.
-- Uso de Mappers para transformar entidades en respuestas.
-- Repositorios para el acceso a la base de datos.
-- Variables de entorno mediante dotenv.
-- Validación de configuración utilizando Zod.
-- Manejo centralizado de errores.
-- Contraseñas almacenadas de forma segura mediante bcrypt.
+El proyecto incorpora Swagger para documentar los endpoints disponibles.
 
----
+Una vez iniciado el servidor, la documentación puede consultarse en:
 
-## Estado actual del proyecto
+```text
+/api-docs
+```
 
-En esta etapa del desarrollo se encuentra finalizado el módulo de autenticación y la configuración inicial de la base de datos.
+Esta documentación permite consultar los endpoints, sus parámetros, las respuestas y los esquemas utilizados por la API.
 
-Los próximos módulos que se implementarán son:
+## Instalación y ejecución
 
-- Gestión de categorías.
-- Gestión de productos.
-- Gestión de usuarios.
-- Carrito de compras.
-- Pedidos.
-- Historial de compras.
-- Reportes.
-- Autorización basada en roles y permisos.
-- Documentación de la API.
+### Requisitos previos
 
----
+- Node.js.
+- npm.
+- Acceso a una base de datos PostgreSQL.
+- Variables de entorno configuradas.
 
-## Objetivo del proyecto
+### 1. Clonar el repositorio
 
-Desarrollar un backend seguro, escalable y mantenible para un sistema de comercio electrónico especializado en productos para gimnasios, aplicando buenas prácticas de desarrollo de software y tecnologías modernas del ecosistema de Node.js.
+```bash
+git clone URL_DEL_REPOSITORIO
+```
 
----
+### 2. Ingresar al proyecto
 
-## Autor
+```bash
+cd Tecnologym-ADSO
+```
 
-Proyecto desarrollado como evidencia de formación del **SENA** dentro del desarrollo del proyecto **Tecnologym**.
+### 3. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 4. Configurar variables de entorno
+
+Crear un archivo `.env` en la raíz del proyecto con los valores correspondientes a la configuración del entorno.
+
+Las variables deben incluir las credenciales de conexión a PostgreSQL, los datos necesarios para JWT y la configuración de los servicios externos utilizados por la aplicación.
+
+No se deben publicar credenciales ni archivos `.env` en el repositorio.
+
+### 5. Ejecutar el servidor en desarrollo
+
+```bash
+npm run dev
+```
+
+El servidor iniciará utilizando el archivo:
+
+```text
+src/server.ts
+```
+
+## Scripts disponibles
+
+| Comando                      | Descripción                                                                 |
+| ---------------------------- | --------------------------------------------------------------------------- |
+| `npm run dev`                | Ejecuta el servidor en desarrollo.                                          |
+| `npm run migration:generate` | Genera una migración a partir de los cambios detectados en las entidades.   |
+| `npm run migration:run`      | Ejecuta las migraciones en el entorno configurado.                          |
+| `npm run migration:run:prod` | Ejecuta las migraciones utilizando los archivos compilados para producción. |
+
+## Despliegue
+
+El backend se encuentra preparado para ejecutarse en un entorno de producción y se ha trabajado con **Render** como plataforma de despliegue.
+
+La base de datos PostgreSQL se encuentra alojada en Supabase.
+
+La aplicación utiliza variables de entorno para configurar la conexión a los servicios externos y evitar exponer información sensible.
+
+## Integración con el frontend
+
+El backend proporciona una API REST que permite al frontend desarrollado en React consumir las funcionalidades de autenticación, consulta de productos, gestión del carrito y operaciones relacionadas con pedidos.
+
+## Autoría
+
+**Proyecto:** Tecnologym  
+**Tipo:** Aplicación web de comercio electrónico  
+**Tecnologías principales:** Node.js, TypeScript, Express, TypeORM y PostgreSQL.  
+**Contexto:** Proyecto de formación SENA.
