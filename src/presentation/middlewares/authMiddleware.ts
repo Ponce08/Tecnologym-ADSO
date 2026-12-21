@@ -13,13 +13,21 @@ export const authMiddleware = (tokenService: ITokenService) => {
     const authorization = req.headers.authorization;
 
     if (!authorization) {
-      return next(new AppError('Token de autenticación requerido', 401));
+      return next(
+        new AppError(
+          'Token de autenticación requerido',
+          401,
+          'AUTHENTICATION_TOKEN_REQUIRED',
+        ),
+      );
     }
 
     const [type, token] = authorization.split(' ');
 
     if (type !== 'Bearer' || !token) {
-      return next(new AppError('Formato de token inválido', 401));
+      return next(
+        new AppError('Formato de token inválido', 401, 'INVALID_TOKEN_FORMAT'),
+      );
     }
 
     try {
@@ -29,7 +37,13 @@ export const authMiddleware = (tokenService: ITokenService) => {
 
       next();
     } catch {
-      next(new AppError('Token inválido o expirado', 401));
+      next(
+        new AppError(
+          'Token inválido o expirado',
+          401,
+          'INVALID_OR_EXPIRED_TOKEN',
+        ),
+      );
     }
   };
 };

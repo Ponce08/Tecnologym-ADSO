@@ -28,7 +28,7 @@ export interface CreateUserData extends Omit<RegisterUserData, 'role'> {
 }
 
 export interface IUserRepository {
-  findByEmail(email: string | string[]): Promise<User | null>;
+  findByEmail(email: string): Promise<User | null>;
 
   findById(id: string): Promise<User | null>;
 

@@ -18,8 +18,8 @@ export class ProductController {
     const product = await this.createProduct.execute(req.body);
 
     res.status(201).json({
-      success: true,
       message: 'Producto creado correctamente',
+      success: true,
       data: product,
     });
   };
@@ -28,8 +28,9 @@ export class ProductController {
     const products = await this.getProducts.execute(req.query);
 
     res.status(200).json({
+      message: 'Productos obtenidos correctamente',
       success: true,
-      data: products,
+      data: products ? products : [],
     });
   };
 
@@ -50,8 +51,8 @@ export class ProductController {
     const product = await this.updateProduct.execute(id, req.body);
 
     res.status(200).json({
-      success: true,
       message: 'Producto actualizado correctamente',
+      success: true,
       data: product,
     });
   };

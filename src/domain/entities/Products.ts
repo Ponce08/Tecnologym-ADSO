@@ -9,8 +9,8 @@ export interface ProductProps {
   image: string[] | null;
   active: boolean;
   category: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export class Product {
@@ -44,11 +44,11 @@ export class Product {
     return this.props.active;
   }
 
-  get createdAt(): Date {
+  get createdAt() {
     return this.props.createdAt;
   }
 
-  get updatedAt(): Date {
+  get updatedAt() {
     return this.props.updatedAt;
   }
 

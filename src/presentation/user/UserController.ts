@@ -17,13 +17,21 @@ export class UserController {
   create = async (req: Request, res: Response): Promise<void> => {
     const user = await this.createUser.execute(req.body);
 
-    res.status(201).json(user);
+    res
+      .status(201)
+      .json({ message: 'Usuario creado correctamente', success: true, user });
   };
 
   getAll = async (req: Request, res: Response): Promise<void> => {
     const users = await this.getUsers.execute();
 
-    res.status(200).json(users.map(({ password, ...data }) => data));
+    const result = users.map(({ password, ...data }) => data);
+
+    res.status(200).json({
+      message: 'Usuarios consultados correctamente',
+      success: true,
+      result,
+    });
   };
 
   getById = async (req: Request, res: Response): Promise<void> => {
@@ -31,7 +39,11 @@ export class UserController {
 
     const user = await this.getUserById.execute(String(id));
 
-    res.status(200).json(user);
+    res.status(200).json({
+      message: 'Usuario consultado correctamente',
+      success: true,
+      user,
+    });
   };
 
   update = async (req: Request, res: Response): Promise<void> => {
@@ -39,7 +51,11 @@ export class UserController {
 
     const user = await this.updateUser.execute(String(id), req.body);
 
-    res.status(200).json(user);
+    res.status(200).json({
+      message: 'Usuario actualizado correctamente',
+      success: true,
+      user,
+    });
   };
 
   delete = async (req: Request, res: Response): Promise<void> => {
@@ -47,6 +63,9 @@ export class UserController {
 
     await this.deleteUser.execute(String(id));
 
-    res.status(204).send();
+    res.status(204).json({
+      message: 'Usuario eliminado correctamente',
+      success: true,
+    });
   };
 }

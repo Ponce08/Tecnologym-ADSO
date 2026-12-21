@@ -15,8 +15,6 @@ export class ProductMapper {
       image: entity.image,
       active: entity.active,
       category: idCategory.name,
-      createdAt: entity.createdAt,
-      updatedAt: entity.updatedAt,
     };
 
     return new Product(resultProduct);

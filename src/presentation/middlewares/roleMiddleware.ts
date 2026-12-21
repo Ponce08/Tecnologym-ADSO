@@ -23,7 +23,7 @@ export function roleMiddleware(...allowedRoles: string[]) {
 
       if (!allowedRoles.includes(req.user.role)) {
         throw new AppError(
-          'No tienes permisos para realizar esta acción',
+          'Permisos de administrador requeridos',
           403,
           'PERMISSION_DENIED',
         );

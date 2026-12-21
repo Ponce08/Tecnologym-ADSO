@@ -69,6 +69,10 @@
  *               $ref: '#/components/schemas/ProductsResponse'
  *       500:
  *         description: Error interno del servidor.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorServer'
  */
 
 /**
@@ -95,8 +99,16 @@
  *               $ref: '#/components/schemas/ProductsResponse'
  *       404:
  *         description: Producto no encontrado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseProduct'
  *       500:
  *         description: Error interno del servidor.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorServer'
  */
 
 /**
@@ -123,14 +135,34 @@
  *               $ref: '#/components/schemas/ProductCreatedResponse'
  *       401:
  *         description: Usuario no autenticado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserErrorResponse'
  *       403:
  *         description: El usuario no tiene permisos de administrador.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserErrorResponse2'
  *       404:
  *         description: La categoría no existe.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseCategory'
  *       400:
  *         description: Datos de entrada inválidos.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseData'
  *       500:
  *         description: Error interno del servidor.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorServer'
  */
 
 /**
@@ -165,14 +197,34 @@
  *               $ref: '#/components/schemas/ProductUpdatedResponse'
  *       400:
  *         description: Datos de entrada inválidos.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseData'
  *       401:
  *         description: Usuario no autenticado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserErrorResponse'
  *       403:
  *         description: El usuario no tiene permisos de administrador.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserErrorResponse2'
  *       404:
  *         description: Producto no encontrado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseProduct'
  *       500:
  *         description: Error interno del servidor.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorServer'
  */
 
 /**
@@ -201,10 +253,26 @@
  *               $ref: '#/components/schemas/ProductDeletedResponse'
  *       401:
  *         description: Usuario no autenticado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserErrorResponse'
  *       403:
  *         description: El usuario no tiene permisos de administrador.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserErrorResponse2'
  *       404:
  *         description: Producto no encontrado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseProduct'
  *       500:
  *         description: Error interno del servidor.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorServer'
  */

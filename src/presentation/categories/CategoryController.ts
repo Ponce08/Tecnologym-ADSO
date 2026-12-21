@@ -19,6 +19,7 @@ export class CategoryController {
     const category = await this.createCategory.execute(req.body);
 
     res.status(201).json({
+      message: 'Categoría creada correctamente',
       success: true,
       data: category,
     });
@@ -28,6 +29,7 @@ export class CategoryController {
     const categories = await this.getCategories.execute();
 
     res.status(200).json({
+      message: 'Categorías obtenidas correctamente',
       success: true,
       data: categories,
     });
@@ -39,6 +41,7 @@ export class CategoryController {
     const category = await this.getCategoryById.execute(String(id));
 
     res.status(200).json({
+      message: 'Categoría obtenida correctamente',
       success: true,
       data: category,
     });
@@ -50,6 +53,7 @@ export class CategoryController {
     const category = await this.updateCategory.execute(String(id), req.body);
 
     res.status(200).json({
+      message: 'Categoría actualizada correctamente',
       success: true,
       data: category,
     });
@@ -60,6 +64,9 @@ export class CategoryController {
 
     await this.deleteCategory.execute(String(id));
 
-    res.status(204).send();
+    res.status(204).json({
+      message: 'Categoría eliminada correctamente',
+      success: true,
+    });
   };
 }

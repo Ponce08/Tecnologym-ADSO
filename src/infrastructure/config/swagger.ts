@@ -26,7 +26,7 @@ const options: swaggerJsdoc.Options = {
 
     servers: [
       {
-        url: 'http://localhost:3000/api',
+        url: 'http://localhost:3000/api-docs',
         description: 'Servidor local',
       },
       {
@@ -66,22 +66,13 @@ const options: swaggerJsdoc.Options = {
               format: 'email',
               example: 'carlos@email.com',
             },
-            role: {
-              type: 'object',
-              properties: {
-                id: {
-                  type: 'string',
-                  format: 'uuid',
-                },
-                name: {
-                  type: 'string',
-                  example: 'Cliente',
-                },
-                description: {
-                  type: 'string',
-                  example: 'Usuario que realiza compras',
-                },
-              },
+            active: {
+              type: 'boolean',
+              example: true,
+            },
+            roleName: {
+              type: 'string',
+              example: 'Cliente',
             },
           },
         },
@@ -157,6 +148,20 @@ const options: swaggerJsdoc.Options = {
           },
         },
 
+        UserSuccessResponse2: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: true,
+            },
+            message: {
+              type: 'string',
+              example: 'Usuario eliminado correctamente',
+            },
+          },
+        },
+
         UsersSuccessResponse: {
           type: 'object',
           properties: {
@@ -168,6 +173,144 @@ const options: swaggerJsdoc.Options = {
               type: 'array',
               items: {
                 $ref: '#/components/schemas/User',
+              },
+            },
+          },
+        },
+
+        UserErrorResponse: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'UNAUTHENTICATED_USER',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Usuario no autenticado',
+                },
+              },
+            },
+          },
+        },
+
+        UserErrorResponse2: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'PERMISSION_DENIED',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Permisos de administrador requeridos',
+                },
+              },
+            },
+          },
+        },
+
+        UserErrorResponse3: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'USER_NOT_FOUND',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Usuario no encontrado',
+                },
+              },
+            },
+          },
+        },
+
+        UserErrorResponseToken: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'AUTHENTICATION_TOKEN_REQUIRED',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Token de autenticación requerido',
+                },
+              },
+            },
+          },
+        },
+
+        UserErrorResponseToken2: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'INVALID_TOKEN_FORMAT',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Formato de token inválido',
+                },
+              },
+            },
+          },
+        },
+
+        UserErrorResponseToken3: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'INVALID_OR_EXPIRED_TOKEN',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Token inválido o expirado',
+                },
               },
             },
           },
@@ -194,8 +337,74 @@ const options: swaggerJsdoc.Options = {
             },
           },
         },
+        AuthErrorResponseInvalid: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'ACCOUNT_DISABLED',
+                },
+                message: {
+                  type: 'string',
+                  example: 'La cuenta se encuentra deshabilitada.',
+                },
+              },
+            },
+          },
+        },
+        AuthErrorResponseData: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'INCORRECT_PASSWORD_OR_EMAIL',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Correo o contraseña incorrectos.',
+                },
+              },
+            },
+          },
+        },
+        ErrorResponseEmailNotExist: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'EMAIL_NOT_EXISTS',
+                },
+                message: {
+                  type: 'string',
+                  example: 'El correo carlos@email.com no existe',
+                },
+              },
+            },
+          },
+        },
 
-        ErrorResponse: {
+        ErrorResponseEmail: {
           type: 'object',
           properties: {
             success: {
@@ -212,6 +421,50 @@ const options: swaggerJsdoc.Options = {
                 message: {
                   type: 'string',
                   example: 'El correo ya está registrado',
+                },
+              },
+            },
+          },
+        },
+        ErrorResponseRole: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'ROLE_NOT_EXISTS',
+                },
+                message: {
+                  type: 'string',
+                  example: 'El rol no existe.',
+                },
+              },
+            },
+          },
+        },
+        ErrorResponseData: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'VALIDATION_ERROR',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Los datos enviados no son válidos',
                 },
               },
             },
@@ -276,6 +529,29 @@ const options: swaggerJsdoc.Options = {
           },
         },
 
+        ErrorResponseCategory: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'CATEGORY_NOT_FOUND',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Categoría no encontrada',
+                },
+              },
+            },
+          },
+        },
+
         Product: {
           type: 'object',
           properties: {
@@ -315,12 +591,32 @@ const options: swaggerJsdoc.Options = {
               type: 'boolean',
               example: true,
             },
-            categoryId: {
-              type: 'string',
-              format: 'uuid',
-            },
             category: {
-              $ref: '#/components/schemas/Category',
+              type: 'string',
+              example: 'Fuerza',
+            },
+          },
+        },
+
+        ErrorServer: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'INTERNAL_SERVER_ERROR',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Ha ocurrido un error interno en el servidor',
+                },
+              },
             },
           },
         },
@@ -499,6 +795,29 @@ const options: swaggerJsdoc.Options = {
             message: {
               type: 'string',
               example: 'Producto eliminado correctamente',
+            },
+          },
+        },
+
+        ErrorResponseProduct: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'PRODUCT_NOT_FOUND',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Producto no encontrado',
+                },
+              },
             },
           },
         },

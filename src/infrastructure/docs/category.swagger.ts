@@ -109,10 +109,6 @@
  *         description: El usuario no tiene permisos de administrador.
  *       409:
  *         description: La categoría ya existe.
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
  */
 
 /**

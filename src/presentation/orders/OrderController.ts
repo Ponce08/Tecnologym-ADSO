@@ -47,6 +47,7 @@ export class OrderController {
     }
 
     return res.status(200).json({
+      message: 'Pedido consultado correctamente',
       success: true,
       data: order,
     });
@@ -75,6 +76,7 @@ export class OrderController {
     const result = await this.findAllOrders.execute(filters);
 
     return res.status(200).json({
+      message: 'Pedidos consultados correctamente',
       success: true,
       ...result,
     });
@@ -88,8 +90,8 @@ export class OrderController {
     });
 
     return res.status(200).json({
-      success: true,
       message: 'Pedido actualizado correctamente',
+      success: true,
       data: order,
     });
   };

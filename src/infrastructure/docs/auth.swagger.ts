@@ -58,19 +58,23 @@
  *                 result:
  *                   $ref: '#/components/schemas/User'
  *       400:
- *         description: Datos de entrada inválidos.
+ *         description: Los datos enviados no son válidos.
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *               $ref: '#/components/schemas/ErrorResponseData'
+ *       409:
+ *         description: El correo ya está registrado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseEmail'
  *       404:
  *         description: El rol no existe.
- *       409:
- *         description: El correo electrónico ya está registrado.
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *               $ref: '#/components/schemas/ErrorResponseRole'
  */
 
 /**
@@ -106,8 +110,22 @@
  *               $ref: '#/components/schemas/AuthResponse'
  *       400:
  *         description: Datos de entrada inválidos.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseData'
  *       401:
- *         description: Cuenta deshabilitada o credenciales incorrectas.
+ *         description: La cuenta se encuentra deshabilitada o el correo o contraseña son incorrectos.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               oneOf:
+ *                 - $ref: '#/components/schemas/AuthErrorResponseInvalid'
+ *                 - $ref: '#/components/schemas/AuthErrorResponseData'
  *       404:
- *         description: Usuario o rol no encontrado.
+ *         description: El correo no existe.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponseEmailNotExist'
  */
