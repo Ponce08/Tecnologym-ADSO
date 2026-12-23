@@ -2,7 +2,6 @@ import { Router } from 'express';
 
 import {
   authRoutes,
-  cartRoutes,
   categoryRoutes,
   orderRoutes,
   productRoutes,
@@ -20,7 +19,5 @@ router.use('/categories', categoryRoutes);
 router.use('/products', productRoutes);
 
 router.use('/orders', orderRoutes);
-
-router.use('/cart', cartRoutes);
 
 export default router;

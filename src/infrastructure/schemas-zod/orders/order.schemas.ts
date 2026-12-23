@@ -47,21 +47,25 @@ export const updateOrderStatusSchema = z
 // Consultar pedidos (query params)
 // ─────────────────────────────────────────────
 
-export const findAllOrdersSchema = z.object({
-  status: z.enum(OrderStatus).optional(),
+export const findAllOrdersSchema = z
+  .object({
+    userId: z.uuid('El ID del usuario debe ser un UUID válido'),
 
-  page: z.coerce
-    .number()
-    .int('La página debe ser un número entero')
-    .positive('La página debe ser mayor que cero')
-    .optional(),
+    status: z.enum(OrderStatus).optional(),
 
-  limit: z.coerce
-    .number()
-    .int('El límite debe ser un número entero')
-    .positive('El límite debe ser mayor que cero')
-    .optional(),
-});
+    page: z.coerce
+      .number()
+      .int('La página debe ser un número entero')
+      .positive('La página debe ser mayor que cero')
+      .optional(),
+
+    limit: z.coerce
+      .number()
+      .int('El límite debe ser un número entero')
+      .positive('El límite debe ser mayor que cero')
+      .optional(),
+  })
+  .strict();
 
 // ─────────────────────────────────────────────
 // Tipos inferidos

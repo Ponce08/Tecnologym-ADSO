@@ -150,35 +150,3 @@ const orderController = new OrderController(
 
 // Rutas
 export const orderRoutes = OrderRoutes(orderController);
-
-// *Cart
-import { CartRepository } from '../infrastructure/database/typeorm/repositories/CartRepository';
-import { AddItemToCart } from '../application/uses-cases/cart/AddItemToCart';
-import { ClearCart } from '../application/uses-cases/cart/ClearCart';
-import { GetCart } from '../application/uses-cases/cart/GetCart';
-import { RemoveCartItem } from '../application/uses-cases/cart/RemoveCartItem';
-import { UpdateCartItem } from '../application/uses-cases/cart/UpdateCartItem';
-import { CartController } from '../presentation/cart/CartController';
-import { CartRoutes } from '../presentation/cart/CartRoutes';
-
-// Repositorio
-const cartRepository = new CartRepository();
-
-// Casos de uso
-const addItemTocart = new AddItemToCart(cartRepository);
-const clearCart = new ClearCart(cartRepository);
-const getCart = new GetCart(cartRepository);
-const removeCartItem = new RemoveCartItem(cartRepository);
-const updateCartItem = new UpdateCartItem(cartRepository);
-
-// Controlador
-const cartController = new CartController(
-  addItemTocart,
-  getCart,
-  removeCartItem,
-  clearCart,
-  updateCartItem,
-);
-
-// Rutas
-export const cartRoutes = CartRoutes(cartController);

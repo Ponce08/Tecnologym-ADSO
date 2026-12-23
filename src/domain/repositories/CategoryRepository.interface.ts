@@ -8,6 +8,7 @@ export interface CreateCategoryData {
 export interface UpdateCategoryData {
   name?: string;
   description?: string | null;
+  active?: boolean;
 }
 
 export interface ICategoryRepository {
@@ -21,7 +22,7 @@ export interface ICategoryRepository {
 
   findByName(name: string): Promise<Category | null>;
 
-  update(id: string, data: UpdateCategoryData): Promise<Category>;
+  update(id: string, data: UpdateCategoryData): Promise<Category | null>;
 
   deactivate(id: string): Promise<void>;
 }

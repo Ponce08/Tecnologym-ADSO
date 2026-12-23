@@ -156,13 +156,13 @@ export class OrderRepository implements IOrderRepository {
       .leftJoinAndSelect('order.items', 'items')
       .leftJoinAndSelect('items.product', 'product');
 
-    if (filters.userId) {
+    if (filters.userId !== undefined) {
       query.andWhere('user.id = :userId', {
         userId: filters.userId,
       });
     }
 
-    if (filters.status) {
+    if (filters.status !== undefined) {
       query.andWhere('order.status = :status', {
         status: filters.status,
       });

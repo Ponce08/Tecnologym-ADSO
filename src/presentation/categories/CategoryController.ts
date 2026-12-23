@@ -25,7 +25,7 @@ export class CategoryController {
     });
   };
 
-  getAll = async (req: Request, res: Response): Promise<void> => {
+  getAll = async (_req: Request, res: Response): Promise<void> => {
     const categories = await this.getCategories.execute();
 
     res.status(200).json({
@@ -64,7 +64,7 @@ export class CategoryController {
 
     await this.deleteCategory.execute(String(id));
 
-    res.status(204).json({
+    res.status(200).json({
       message: 'Categoría eliminada correctamente',
       success: true,
     });

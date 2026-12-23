@@ -28,27 +28,31 @@ export class ProductController {
     const products = await this.getProducts.execute(req.query);
 
     res.status(200).json({
-      message: 'Productos obtenidos correctamente',
+      message:
+        products.data.length > 0
+          ? 'Productos obtenidos correctamente'
+          : 'No se encontraron productos',
       success: true,
-      data: products ? products : [],
+      data: products,
     });
   };
 
   findById = async (req: Request, res: Response): Promise<void> => {
-    const id = req.params.id as string;
+    const id = req.params.id;
 
-    const product = await this.getProductById.execute(id);
+    const product = await this.getProductById.execute(String(id));
 
     res.status(200).json({
+      message: 'Producto obtenido correctamente',
       success: true,
       data: product,
     });
   };
 
   update = async (req: Request, res: Response): Promise<void> => {
-    const id = req.params.id as string;
+    const id = req.params.id;
 
-    const product = await this.updateProduct.execute(id, req.body);
+    const product = await this.updateProduct.execute(String(id), req.body);
 
     res.status(200).json({
       message: 'Producto actualizado correctamente',
@@ -58,9 +62,9 @@ export class ProductController {
   };
 
   delete = async (req: Request, res: Response): Promise<void> => {
-    const id = req.params.id as string;
+    const id = req.params.id;
 
-    await this.deleteProduct.execute(id);
+    await this.deleteProduct.execute(String(id));
 
     res.status(200).json({
       success: true,

@@ -12,6 +12,7 @@ export const categorySchema = z
       .trim()
       .max(255, 'La descripción no puede superar los 255 caracteres')
       .optional(),
+    active: z.boolean().optional(),
   })
   .strict();
 

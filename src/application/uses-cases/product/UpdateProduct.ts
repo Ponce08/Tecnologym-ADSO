@@ -36,6 +36,13 @@ export class UpdateProduct {
       active ? product.activate() : product.deactivate();
     }
 
-    return this.productRepository.update(id, product);
+    return this.productRepository.update(id, {
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      stock: product.stock,
+      image: product.image,
+      active: product.active,
+    });
   }
 }

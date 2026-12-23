@@ -19,7 +19,6 @@ export class OrderController {
     return role.toLowerCase() === 'admin';
   }
 
-  // POST /orders
   create = async (req: Request, res: Response) => {
     const order = await this.createOrder.execute({
       userId: req.user.sub,
@@ -33,7 +32,6 @@ export class OrderController {
     });
   };
 
-  // GET /orders/:id
   findById = async (req: Request, res: Response) => {
     const order = await this.findOrderById.execute(String(req.params.id));
 
@@ -53,14 +51,16 @@ export class OrderController {
     });
   };
 
-  // GET /orders
   findAll = async (req: Request, res: Response) => {
     const isAdmin = this.isAdmin(req.user.role);
 
+    const { status, page, limit, userId } = req.query;
+
     const filters: OrderFilters = {
-      status: req.query.status as OrderStatus | undefined,
-      page: req.query.page ? Number(req.query.page) : 1,
-      limit: req.query.limit ? Number(req.query.limit) : 10,
+      userId: userId as string,
+      status: status as OrderStatus,
+      page: page ? Number(req.query.page) : 1,
+      limit: limit ? Number(req.query.limit) : 10,
     };
 
     if (isAdmin) {
@@ -82,10 +82,9 @@ export class OrderController {
     });
   };
 
-  // PATCH /orders/:id/status
   update = async (req: Request, res: Response) => {
     const order = await this.updateOrder.execute({
-      id: req.params.id as string,
+      id: String(req.params.id),
       status: req.body.status,
     });
 

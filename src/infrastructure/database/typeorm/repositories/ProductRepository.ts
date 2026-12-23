@@ -5,6 +5,7 @@ import {
   IProductRepository,
   PaginatedResult,
   ProductFilters,
+  ProductSortField,
   UpdateProductData,
 } from '../../../../domain/repositories/ProductRepository.interface';
 import { AppDataSource } from '../../../config/AppDataSource';
@@ -31,6 +32,9 @@ export class ProductRepository implements IProductRepository {
       categoryId,
       minPrice,
       maxPrice,
+      active,
+      sortBy = 'createdAt',
+      sortOrder = 'desc',
       page = 1,
       limit = 10,
     } = filters;
@@ -64,13 +68,26 @@ export class ProductRepository implements IProductRepository {
       });
     }
 
+    if (active !== undefined) {
+      query.andWhere('product.active = :active', {
+        active,
+      });
+    }
+
     const safePage = Math.max(1, page);
     const safeLimit = Math.max(1, Math.min(limit, 100));
+
+    const sortFields: Record<ProductSortField, string> = {
+      name: 'product.name',
+      price: 'product.price',
+      stock: 'product.stock',
+      createdAt: 'product.createdAt',
+    };
 
     query
       .skip((safePage - 1) * safeLimit)
       .take(safeLimit)
-      .orderBy('product.createdAt', 'DESC');
+      .orderBy(sortFields[sortBy], sortOrder === 'asc' ? 'ASC' : 'DESC');
 
     const [entities, total] = await query.getManyAndCount();
 

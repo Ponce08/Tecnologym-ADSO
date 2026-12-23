@@ -8,11 +8,16 @@ import {
   updateProductSchema,
 } from '../../infrastructure/schemas-zod/product/product.schema';
 import { tokenService } from '../../composition/root';
+import { productFiltersSchema } from '../../infrastructure/schemas-zod/product/productFilterQuery.schema';
 
 export const ProductRoutes = (productController: ProductController): Router => {
   const router = Router();
 
-  router.get('/', productController.findAll);
+  router.get(
+    '/',
+    validateMiddleware(productFiltersSchema, 'query'),
+    productController.findAll,
+  );
 
   router.get('/:id', productController.findById);
 

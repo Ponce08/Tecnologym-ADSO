@@ -10,7 +10,6 @@ import {
 import { CategoryEntity } from '../entities/CategoryEntity';
 import { CategoryMapper } from '../mappers/CategoryMapper';
 import { AppDataSource } from '../../../config/AppDataSource';
-import { AppError } from '../../../../application/errors/AppError';
 
 export class CategoryRepository implements ICategoryRepository {
   private readonly repository: Repository<CategoryEntity>;
@@ -22,7 +21,7 @@ export class CategoryRepository implements ICategoryRepository {
   async create(data: CreateCategoryData): Promise<Category> {
     const entity = this.repository.create({
       name: data.name,
-      description: data.description ?? null,
+      description: data.description,
     });
 
     const savedEntity = await this.repository.save(entity);
@@ -30,13 +29,8 @@ export class CategoryRepository implements ICategoryRepository {
     return CategoryMapper.toDomain(savedEntity);
   }
 
-  async findAll(includeInactive = false): Promise<Category[]> {
-    const entities = await this.repository.find({
-      where: includeInactive ? {} : { active: true },
-      order: {
-        name: 'ASC',
-      },
-    });
+  async findAll(): Promise<Category[]> {
+    const entities = await this.repository.find();
 
     return entities.map(CategoryMapper.toDomain);
   }
@@ -57,22 +51,14 @@ export class CategoryRepository implements ICategoryRepository {
     return entity ? CategoryMapper.toDomain(entity) : null;
   }
 
-  async update(id: string, data: UpdateCategoryData): Promise<Category> {
+  async update(id: string, data: UpdateCategoryData): Promise<Category | null> {
     await this.repository.update(id, data);
 
     const updatedEntity = await this.repository.findOne({
       where: { id },
     });
 
-    if (!updatedEntity) {
-      throw new AppError(
-        'La categoría no fue encontrada después de actualizar.',
-        404,
-        'CATEGORY_NOT_FOUND',
-      );
-    }
-
-    return CategoryMapper.toDomain(updatedEntity);
+    return updatedEntity ? CategoryMapper.toDomain(updatedEntity) : null;
   }
 
   async deactivate(id: string): Promise<void> {

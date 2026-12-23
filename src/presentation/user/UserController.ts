@@ -37,7 +37,7 @@ export class UserController {
   getById = async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
 
-    const user = await this.getUserById.execute(String(id));
+    const { password, ...user } = await this.getUserById.execute(String(id));
 
     res.status(200).json({
       message: 'Usuario consultado correctamente',
@@ -63,7 +63,7 @@ export class UserController {
 
     await this.deleteUser.execute(String(id));
 
-    res.status(204).json({
+    res.status(200).json({
       message: 'Usuario eliminado correctamente',
       success: true,
     });

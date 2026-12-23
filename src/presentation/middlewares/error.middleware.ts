@@ -73,7 +73,7 @@ export const errorMiddleware = (
       success: false,
       error: {
         code: 'VALIDATION_ERROR',
-        message: 'Los datos enviados no son válidos',
+        message: error.message,
         details,
       },
     });
