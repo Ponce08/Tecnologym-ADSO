@@ -1,4 +1,4 @@
-import bcrypt from 'bcrypt';
+import bcrypt = require('bcrypt');
 import { IPasswordService } from '../../domain/services/PasswordService.interface';
 
 export class PasswordService implements IPasswordService {

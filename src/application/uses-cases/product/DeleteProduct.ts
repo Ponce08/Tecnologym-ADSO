@@ -8,7 +8,7 @@ export class DeleteProduct {
     const product = await this.productRepository.findById(id);
 
     if (!product) {
-      throw new AppError('PRODUCT_NOT_FOUND', 404, 'Producto no encontrado');
+      throw new AppError('Producto no encontrado', 404, 'PRODUCT_NOT_FOUND');
     }
 
     await this.productRepository.delete(id);

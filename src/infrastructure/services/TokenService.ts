@@ -1,4 +1,4 @@
-import jwt from 'jsonwebtoken';
+import jwt = require('jsonwebtoken');
 import { env } from '../config/env';
 
 import {

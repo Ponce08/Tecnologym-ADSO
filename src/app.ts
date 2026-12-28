@@ -1,10 +1,10 @@
 import 'reflect-metadata';
-import express from 'express';
-import cors from 'cors';
+import express = require('express');
+import cors = require('cors');
 import helmet from 'helmet';
-import morgan from 'morgan';
-import dotenv from 'dotenv';
-import swaggerUi from 'swagger-ui-express';
+import morgan = require('morgan');
+import dotenv = require('dotenv');
+import swaggerUi = require('swagger-ui-express');
 import swaggerSpec from './infrastructure/config/swagger';
 import { errorMiddleware } from './presentation/middlewares/error.middleware';
 import appRoutes from './presentation/routes/AppRoutes';

@@ -1,5 +1,5 @@
-import path from 'path';
-import swaggerJsdoc from 'swagger-jsdoc';
+import path = require('path');
+import swaggerJsdoc = require('swagger-jsdoc');
 
 import { env } from '../config/env';
 
